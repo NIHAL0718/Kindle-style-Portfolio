@@ -62,6 +62,7 @@
     const sendBtn = document.getElementById("send-note-btn");
 
     const showStatus = (message, copyText) => {
+      statusBox.replaceChildren();
       statusBox.textContent = message;
       if (copyText) {
         const copyBtn = document.createElement("button");
