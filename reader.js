@@ -60,10 +60,8 @@
   if (contactForm) {
     const statusBox = document.getElementById("form-status");
     const sendBtn = document.getElementById("send-note-btn");
-    let statusTimer;
 
-    const showStatus = (message, copyText, duration) => {
-      clearTimeout(statusTimer);
+    const showStatus = (message, copyText) => {
       statusBox.replaceChildren();
       statusBox.textContent = message;
       if (copyText) {
@@ -81,9 +79,6 @@
         statusBox.appendChild(copyBtn);
       }
       statusBox.classList.add("show");
-      if (duration) {
-        statusTimer = setTimeout(() => statusBox.classList.remove("show"), duration);
-      }
     };
 
     contactForm.addEventListener("submit", async (e) => {
@@ -118,7 +113,8 @@
         }
 
         contactForm.reset();
-        showStatus("Your note has found its place between the pages. Thanks for writing!", null, 8000);
+        statusBox.classList.remove("show");
+        showToast("Your note is on my reading list. Thanks for writing!", 5000, true);
       } catch (err) {
         const fallbackNote = `From: ${name} (${email})\n\n${message}`;
         showStatus(
@@ -213,12 +209,15 @@
   // Toast helper for copy actions
   const toast = document.getElementById("toast");
   let toastTimer;
-  function showToast(msg) {
+  function showToast(msg, duration = 1800, popup = false) {
     if (!toast) return;
     toast.textContent = msg;
+    toast.classList.toggle("toast-popup", popup);
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show", "toast-popup");
+    }, duration);
   }
 
   document.querySelectorAll("[data-copy]").forEach(el => {

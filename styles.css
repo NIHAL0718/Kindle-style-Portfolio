@@ -1165,6 +1165,22 @@ p.prose.lead {
   transform: translateY(0);
 }
 
+.toast.toast-popup {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  text-align: center;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 20%);
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.toast.toast-popup.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .book-shell {
