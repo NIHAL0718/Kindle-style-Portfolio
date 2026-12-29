@@ -55,10 +55,8 @@
   });
 
   // Direct Correspondence Form ("Leave a Note")
-  // Sends directly via FormSubmit (no Gmail redirect, no signup needed).
-  // Note: On the very first live submission over http/https, FormSubmit sends a 1-time
-  // activation link to chandranihal99@gmail.com. After clicking it once, all notes arrive automatically.
-  const CONTACT_ENDPOINT = "https://formsubmit.co/ajax/chandranihal99@gmail.com";
+  // Uses Netlify Forms when deployed on Netlify. The messages appear in
+  // Site configuration -> Forms -> portfolio-contact.
   const RECIPIENT_EMAIL = "chandranihal99@gmail.com";
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
@@ -112,29 +110,25 @@
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending…";
       try {
-        const res = await fetch(CONTACT_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            name,
-            email,
-            message,
-            _subject: `Portfolio Note from ${name}`,
-            _template: "table"
-          })
+        const formData = new URLSearchParams({
+          "form-name": "portfolio-contact",
+          name,
+          email,
+          message
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === "false" || data.ok === false) {
-          throw new Error(data.message || data.error?.message || "Delivery failed");
-        }
+
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        });
+        if (!res.ok) throw new Error("Delivery failed");
+
         contactForm.reset();
-        const needsActivation = typeof data.message === "string" && /activat/i.test(data.message);
         showStatus(
-          needsActivation
-            ? "Almost done — check chandranihal99@gmail.com to click the one-time FormSubmit activation link. Future notes will arrive automatically."
-            : "Note sent directly — thank you for writing. I'll reply soon."
+          "Note sent — thank you for writing. I'll reply soon."
         );
-        showToast(needsActivation ? "Check email to activate form" : "Note sent");
+        showToast("Note sent");
       } catch (err) {
         showStatus(
           `Could not send automatically right now (${err.message || "network error"}). Copy your note or email ${RECIPIENT_EMAIL} directly.`,
