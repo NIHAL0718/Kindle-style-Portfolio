@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Prediction (Vol. III) — Saraf Nihal Chandra</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="masthead-brand" href="index.html">
+        <span>Saraf Nihal Chandra</span>
+        <span class="meta">— Volume III · IPL Prediction</span>
+      </a>
+      <div class="masthead-controls" aria-label="Reading settings">
+        <div class="control-group" role="group" aria-label="Paper tone">
+          <button class="ctrl-btn active" data-theme-btn="paper" type="button">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" type="button">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="night" type="button">Night</button>
+        </div>
+        <div class="control-group" role="group" aria-label="Font family">
+          <button class="ctrl-btn active" data-font-btn="serif" type="button">Serif</button>
+          <button class="ctrl-btn" data-font-btn="sans" type="button">Sans</button>
+        </div>
+        <div class="control-group" role="group" aria-label="Font size">
+          <button class="ctrl-btn" data-size-btn="15" type="button">A-</button>
+          <button class="ctrl-btn active" data-size-btn="16.5" type="button">A</button>
+          <button class="ctrl-btn" data-size-btn="18.5" type="button">A+</button>
+        </div>
+        <button class="pdf-btn" data-resume-trigger type="button">Resume</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="book-shell">
+    <aside class="spine" aria-label="Volume navigation">
+      <div class="spine-label">Volume III</div>
+      <nav class="chapter-nav">
+        <a class="chapter-link" href="index.html#works"><span>← Back to Shelf</span></a>
+        <a class="chapter-link active" href="#problem"><span>Problem</span><span class="chapter-num">01</span></a>
+        <a class="chapter-link" href="#architecture"><span>Architecture</span><span class="chapter-num">02</span></a>
+        <a class="chapter-link" href="#built"><span>What I Built</span><span class="chapter-num">03</span></a>
+        <a class="chapter-link" href="#stack"><span>Stack</span><span class="chapter-num">04</span></a>
+      </nav>
+      <div class="spine-footer">
+        <div class="spine-progress-row"><span>PROGRESS</span><span id="read-pct">0%</span></div>
+        <div class="spine-bar"><div class="spine-bar-fill" id="spine-bar-fill"></div></div>
+        <div class="spine-note"><span>Timeline</span><span>Aug 2024–Feb 2025</span></div>
+        <div class="spine-note"><span>Accuracy</span><span>83%</span></div>
+      </div>
+    </aside>
+
+    <main class="book-page">
+      <a class="detail-back" href="index.html#works">← Back to The Shelf</a>
+
+      <header class="detail-hero">
+        <div>
+          <div class="chapter-marker">Volume III · Full-Stack ML</div>
+          <h1>IPL Prediction</h1>
+          <p class="detail-sub">Predicting match outcomes at 83% accuracy through a decoupled MERN + Python ML architecture.</p>
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://github.com/NIHAL0718/IPL-PREDICTION" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+            <button class="btn btn-secondary" data-copy="https://github.com/NIHAL0718/IPL-PREDICTION" type="button">Copy Repo Link</button>
+          </div>
+        </div>
+        <div class="project-cover" aria-hidden="true">
+          <span class="cover-vol">Volume III</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="50" x2="52" y2="50" />
+            <path d="M14 44 L24 34 L34 38 L46 18 L52 14" stroke-width="2" />
+            <polyline points="44,14 52,14 52,22" />
+            <circle cx="24" cy="34" r="2.2" fill="currentColor" />
+            <circle cx="34" cy="38" r="2.2" fill="currentColor" />
+            <circle cx="46" cy="18" r="2.2" fill="currentColor" />
+          </svg>
+          <span class="cover-caption">83% Accuracy</span>
+        </div>
+      </header>
+
+      <div class="detail-facts">
+        <div>
+          <span class="jacket-label">Timeline</span>
+          <span class="jacket-val">Aug 2024 – Feb 2025</span>
+        </div>
+        <div>
+          <span class="jacket-label">Accuracy</span>
+          <span class="jacket-val">83% (Logistic Regression)</span>
+        </div>
+        <div>
+          <span class="jacket-label">Architecture</span>
+          <span class="jacket-val">MERN + Python Service</span>
+        </div>
+      </div>
+
+      <section class="chapter" id="problem">
+        <div class="detail-section">
+          <h2>01 · The Problem</h2>
+          <p class="prose lead">
+            I wanted to turn pre-match cricket guesswork into an interactive web app powered by historical match data—while keeping the ML inference layer cleanly separated from the web frontend so models can evolve independently.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="architecture">
+        <div class="detail-section">
+          <h2>02 · Architecture Flow</h2>
+          <div class="flow-box" aria-label="Prediction architecture">
+            <span class="flow-step">Web UI</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Node.js / Express</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Python ML Service</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">83% Prediction</span>
+          </div>
+          <p class="prose">
+            The MERN web layer (MongoDB, Express.js, Node.js, HTML, CSS, Bootstrap) handles the interactive interface and API routing, while a standalone Python service runs Logistic Regression and Decision Tree inference over clean HTTP calls.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="built">
+        <div class="detail-section">
+          <h2>03 · What I Built</h2>
+          <ul class="brief-list">
+            <li>Built a full-stack MERN application to predict IPL match outcomes with an interactive UI and backend API.</li>
+            <li>Implemented a Logistic Regression model achieving <strong>83% prediction accuracy</strong> alongside Decision Tree modeling.</li>
+            <li>Designed a Node.js backend cleanly integrated with a separate Python-based prediction service.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" id="stack">
+        <div class="detail-section">
+          <h2>04 · Stack</h2>
+          <div class="stack-row">
+            <span class="stack-chip">MongoDB</span>
+            <span class="stack-chip">Express.js</span>
+            <span class="stack-chip">Node.js</span>
+            <span class="stack-chip">HTML / CSS / Bootstrap</span>
+            <span class="stack-chip">Python</span>
+            <span class="stack-chip">Logistic Regression</span>
+            <span class="stack-chip">Decision Tree</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="detail-pager" aria-label="Volume navigation">
+        <a class="text-link" href="project-legal-summarization.html">← Previous: Legal Document Summarization</a>
+        <a class="text-link" href="index.html#works">Back to The Shelf →</a>
+      </nav>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status">Copied</div>
+  <script src="reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saraf Nihal Chandra — AI/ML &amp; Full-Stack Portfolio</title>
+  <meta name="description" content="Kindle-inspired portfolio of Saraf Nihal Chandra — B.Tech AI & ML student building RAG systems, NLP pipelines, and full-stack web applications." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="masthead-brand" href="index.html">
+        <span>Saraf Nihal Chandra</span>
+        <span class="meta">— Portfolio</span>
+      </a>
+      <div class="masthead-controls" aria-label="Reading settings">
+        <div class="control-group" role="group" aria-label="Paper tone">
+          <button class="ctrl-btn active" data-theme-btn="paper" type="button">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" type="button">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="night" type="button">Night</button>
+        </div>
+        <div class="control-group" role="group" aria-label="Font family">
+          <button class="ctrl-btn active" data-font-btn="serif" type="button">Serif</button>
+          <button class="ctrl-btn" data-font-btn="sans" type="button">Sans</button>
+        </div>
+        <div class="control-group" role="group" aria-label="Font size">
+          <button class="ctrl-btn" data-size-btn="15" type="button">A-</button>
+          <button class="ctrl-btn active" data-size-btn="16.5" type="button">A</button>
+          <button class="ctrl-btn" data-size-btn="18.5" type="button">A+</button>
+        </div>
+        <button class="pdf-btn" data-resume-trigger type="button">Resume</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="book-shell">
+    <aside class="spine" aria-label="Chapters">
+      <div class="spine-label">Contents</div>
+      <nav class="chapter-nav">
+        <a class="chapter-link active" href="#note"><span>Author's Note</span><span class="chapter-num">I</span></a>
+        <a class="chapter-link" href="#works"><span>The Shelf</span><span class="chapter-num">II</span></a>
+        <a class="chapter-link" href="#index"><span>Index</span><span class="chapter-num">III</span></a>
+        <a class="chapter-link" href="#background"><span>Background</span><span class="chapter-num">IV</span></a>
+        <a class="chapter-link" href="#contact"><span>Contact</span><span class="chapter-num">V</span></a>
+      </nav>
+      <div class="spine-footer">
+        <div class="spine-progress-row">
+          <span>PROGRESS</span>
+          <span id="read-pct">0%</span>
+        </div>
+        <div class="spine-bar"><div class="spine-bar-fill" id="spine-bar-fill"></div></div>
+        <div class="spine-note"><span>Read time</span><span>~90 sec</span></div>
+        <div class="spine-note"><span>Location</span><span>Hyderabad, IN</span></div>
+        <div class="spine-note"><span>Graduating</span><span>May 2027</span></div>
+      </div>
+    </aside>
+
+    <main class="book-page">
+      <!-- Title Page / Jacket Flap (6-Second Recruiter Overview) -->
+      <header class="title-page">
+        <div class="kicker">First Edition · AI &amp; ML · Full-Stack</div>
+        <h1>Saraf Nihal Chandra</h1>
+        <p class="positioning">
+          I turn ML models and RAG pipelines into full-stack web apps people can actually use.
+        </p>
+
+        <div class="jacket-strip" aria-label="Quick summary">
+          <div>
+            <span class="jacket-label">Core Focus</span>
+            <span class="jacket-val">RAG · NLP · GenAI · FastAPI</span>
+          </div>
+          <div>
+            <span class="jacket-label">Education</span>
+            <span class="jacket-val">B.Tech AI &amp; ML · KMIT (’27)</span>
+          </div>
+          <div>
+            <span class="jacket-label">Proof Point</span>
+            <span class="jacket-val">3 Shipped Apps</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">Browse The Shelf ↓</a>
+          <button class="btn btn-secondary" data-copy="chandranihal99@gmail.com" type="button">Copy Email</button>
+          <a class="text-link" href="https://github.com/NIHAL0718" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="text-link" href="https://linkedin.com/in/nihalchandra0718" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </header>
+
+      <!-- Chapter I: Crisp Author's Note (38 words) -->
+      <section class="chapter" id="note">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-marker">Chapter I</div>
+            <h2 class="chapter-title">Author's Note</h2>
+          </div>
+        </div>
+        <p class="prose lead drop-cap">
+          I’m a Computer Science (AI &amp; ML) undergraduate at KMIT who prefers shipped software over static notebooks. I build the whole bridge: data parsing and model pipelines on the back, clean FastAPI and React interfaces on the front.
+        </p>
+        <div class="status-line">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to AI/ML &amp; Full-Stack internships and collaborative product builds.</span>
+        </div>
+      </section>
+
+      <!-- Chapter II: The Shelf (Projects as Clothbound Volumes) -->
+      <section class="chapter" id="works">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-marker">Chapter II</div>
+            <h2 class="chapter-title">The Shelf</h2>
+          </div>
+          <span class="chapter-aside">Project Library · Newest First</span>
+        </div>
+
+        <div class="project-list">
+          <!-- Volume 01: SmartDocQ -->
+          <article class="project-card">
+            <a class="project-cover" href="project-smartdocq.html" aria-label="View SmartDocQ details">
+              <span class="cover-vol">Volume I</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 10h24l10 10v34H16z" />
+                <path d="M40 10v10h10" />
+                <line x1="23" y1="28" x2="39" y2="28" />
+                <line x1="23" y1="35" x2="34" y2="35" />
+                <circle cx="40" cy="43" r="8" fill="var(--cover-tint)" />
+                <line x1="46" y1="49" x2="53" y2="56" stroke-width="2.2" />
+              </svg>
+              <span class="cover-caption">RAG · Gemini</span>
+            </a>
+            <div>
+              <div class="project-meta">
+                <span>Generative AI &amp; Full-Stack</span>
+                <span>Aug 2025 – Nov 2025</span>
+              </div>
+              <h3 class="project-title">SmartDocQ</h3>
+              <p class="project-hook">Ask plain-English questions across dense PDFs with grounded AI answers.</p>
+              <div class="project-proof">
+                <strong>Built:</strong> FAISS/Pinecone vector retrieval + Google Gemini API + FastAPI, auth &amp; MongoDB chat history.
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-primary" href="project-smartdocq.html">View Details →</a>
+                <a class="btn btn-secondary" href="https://github.com/NIHAL0718/SmartDocQ" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Volume 02: Legal Document Summarization -->
+          <article class="project-card">
+            <a class="project-cover" href="project-legal-summarization.html" aria-label="View Legal Document Summarization details">
+              <span class="cover-vol">Volume II</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="32" y1="10" x2="32" y2="50" />
+                <line x1="20" y1="50" x2="44" y2="50" />
+                <line x1="14" y1="18" x2="50" y2="18" />
+                <path d="M14 18l-6 14h12z" />
+                <path d="M50 18l-6 14h12z" />
+                <line x1="24" y1="26" x2="40" y2="26" stroke-dasharray="2 3" />
+              </svg>
+              <span class="cover-caption">LED / BART · OCR</span>
+            </a>
+            <div>
+              <div class="project-meta">
+                <span>Deep Learning &amp; NLP</span>
+                <span>Mar 2025 – May 2025</span>
+              </div>
+              <h3 class="project-title">Legal Document Summarization</h3>
+              <p class="project-hook">Distill scanned multi-page contracts into clear abstractive summaries.</p>
+              <div class="project-proof">
+                <strong>Built:</strong> Tesseract.js OCR + fine-tuned PyTorch LED/BART transformers + React, Node.js &amp; FastAPI.
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-primary" href="project-legal-summarization.html">View Details →</a>
+                <a class="btn btn-secondary" href="https://github.com/NIHAL0718/Legal-document-summarization" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Volume 03: IPL Prediction -->
+          <article class="project-card">
+            <a class="project-cover" href="project-ipl-prediction.html" aria-label="View IPL Prediction details">
+              <span class="cover-vol">Volume III</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="50" x2="52" y2="50" />
+                <path d="M14 44 L24 34 L34 38 L46 18 L52 14" stroke-width="2" />
+                <polyline points="44,14 52,14 52,22" />
+                <circle cx="24" cy="34" r="2.2" fill="currentColor" />
+                <circle cx="34" cy="38" r="2.2" fill="currentColor" />
+                <circle cx="46" cy="18" r="2.2" fill="currentColor" />
+              </svg>
+              <span class="cover-caption">83% Accuracy</span>
+            </a>
+            <div>
+              <div class="project-meta">
+                <span>Full-Stack ML</span>
+                <span>Aug 2024 – Feb 2025</span>
+              </div>
+              <h3 class="project-title">IPL Prediction</h3>
+              <p class="project-hook">Interactive match outcome predictor backed by a separate ML service.</p>
+              <div class="project-proof">
+                <strong>Result:</strong> <strong>83% prediction accuracy</strong> (Logistic Regression) · MERN stack + Python API.
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-primary" href="project-ipl-prediction.html">View Details →</a>
+                <a class="btn btn-secondary" href="https://github.com/NIHAL0718/IPL-PREDICTION" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter III: Back-of-Book Subject Index (with live project cross-references!) -->
+      <section class="chapter" id="index">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-marker">Chapter III</div>
+            <h2 class="chapter-title">Subject Index</h2>
+          </div>
+          <span class="chapter-aside">Skills → Project Proof</span>
+        </div>
+
+        <div class="index-list">
+          <div class="index-row">
+            <span class="index-key">AI &amp; ML</span>
+            <span class="index-val">Machine Learning · Deep Learning · Transformers (BART / LED) · RAG · NLP</span>
+            <span class="index-refs">
+              <a href="project-smartdocq.html">Vol. I</a>
+              <a href="project-legal-summarization.html">II</a>
+              <a href="project-ipl-prediction.html">III</a>
+            </span>
+          </div>
+          <div class="index-row">
+            <span class="index-key">Backend &amp; Data</span>
+            <span class="index-val">Python · FastAPI · Node.js · Express.js · MySQL · MongoDB · REST APIs</span>
+            <span class="index-refs">
+              <a href="project-smartdocq.html">Vol. I</a>
+              <a href="project-legal-summarization.html">II</a>
+              <a href="project-ipl-prediction.html">III</a>
+            </span>
+          </div>
+          <div class="index-row">
+            <span class="index-key">Frontend</span>
+            <span class="index-val">React · Streamlit · HTML / CSS / Bootstrap</span>
+            <span class="index-refs">
+              <a href="project-smartdocq.html">Vol. I</a>
+              <a href="project-legal-summarization.html">II</a>
+              <a href="project-ipl-prediction.html">III</a>
+            </span>
+          </div>
+          <div class="index-row">
+            <span class="index-key">Languages</span>
+            <span class="index-val">Python · Java · MySQL</span>
+            <span class="index-refs">Core</span>
+          </div>
+          <div class="index-row">
+            <span class="index-key">Tools</span>
+            <span class="index-val">Git · VS Code · ChatGPT · AI-Assisted Development</span>
+            <span class="index-refs">Workflow</span>
+          </div>
+          <div class="index-row">
+            <span class="index-key">Strengths</span>
+            <span class="index-val">Communication · Problem Solving · Decision Making</span>
+            <span class="index-refs">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter IV: Background (Education + Credentials — crisp & compact) -->
+      <section class="chapter" id="background">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-marker">Chapter IV</div>
+            <h2 class="chapter-title">Background</h2>
+          </div>
+          <span class="chapter-aside">Education &amp; Credentials</span>
+        </div>
+
+        <div class="bg-subhead">Education</div>
+        <div class="simple-list">
+          <div class="simple-row">
+            <span class="simple-date">2023 – 2027</span>
+            <div class="simple-val">
+              <strong>Keshav Memorial Institute of Technology</strong>
+              <span class="simple-sub">B.Tech, Computer Science (AI &amp; ML) · Hyderabad, Telangana</span>
+            </div>
+            <span class="simple-badge">CGPA 7.5</span>
+          </div>
+          <div class="simple-row">
+            <span class="simple-date">2021 – 2023</span>
+            <div class="simple-val">
+              <strong>Sri Chaitanya Junior College</strong>
+              <span class="simple-sub">Intermediate · Hyderabad, Telangana</span>
+            </div>
+            <span class="simple-badge">CGPA 9.25</span>
+          </div>
+          <div class="simple-row">
+            <span class="simple-date">May 2021</span>
+            <div class="simple-val">
+              <strong>Johnson Grammar School</strong>
+              <span class="simple-sub">Schooling · Hyderabad, Telangana</span>
+            </div>
+            <span class="simple-badge">CGPA 7.5</span>
+          </div>
+        </div>
+
+        <div class="bg-subhead">Certifications &amp; Events</div>
+        <div class="simple-list">
+          <div class="simple-row">
+            <span class="simple-date">Oct 2025</span>
+            <div class="simple-val">
+              <strong>GDG DevFest Hyderabad 2025</strong>
+              <span class="simple-sub">Google Developer Groups — Certificate of Participation</span>
+            </div>
+            <span class="simple-badge">DevFest</span>
+          </div>
+          <div class="simple-row">
+            <span class="simple-date">Jan 2025</span>
+            <div class="simple-val">
+              <strong>AI Tools &amp; ChatGPT Workshop</strong>
+              <span class="simple-sub">be10x</span>
+            </div>
+            <span class="simple-badge">Workshop</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter V: Back Cover / Correspondence -->
+      <section class="chapter" id="contact">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-marker">Chapter V · Back Cover</div>
+            <h2 class="chapter-title">Leave a Note</h2>
+          </div>
+          <span class="chapter-aside">Direct Correspondence</span>
+        </div>
+
+        <div class="correspondence">
+          <!-- Left: Writing Paper Form -->
+          <form class="note-form" id="contact-form" novalidate>
+            <p class="form-intro">
+              Write a quick note about a role, collaboration, or project idea—sent straight to my inbox.
+            </p>
+            <div class="field">
+              <label for="sender-name">From · Name</label>
+              <input id="sender-name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="sender-email">Return Address · Email</label>
+              <input id="sender-email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" class="lined-paper" placeholder="Write your message here…" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="send-note-btn">Send Note →</button>
+              <span class="form-hint" id="form-hint">Sent directly · stays on this page</span>
+            </div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Right: Kindle Postcard Emblem + Direct Details -->
+          <aside class="postcard-side" aria-label="Direct contact details">
+            <div class="postcard-art">
+              <svg viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Envelope / Letter Sheet -->
+                <rect x="18" y="24" width="128" height="82" rx="2" fill="var(--paper)" />
+                <path d="M18 26l64 46 64-46" />
+                <line x1="18" y1="106" x2="62" y2="68" stroke="var(--rule)" />
+                <line x1="146" y1="106" x2="102" y2="68" stroke="var(--rule)" />
+                <!-- Stamp -->
+                <rect x="116" y="34" width="20" height="24" stroke="var(--ink-faint)" stroke-dasharray="2 2" />
+                <line x1="120" y1="42" x2="132" y2="42" stroke="var(--ink-faint)" />
+                <line x1="120" y1="48" x2="128" y2="48" stroke="var(--ink-faint)" />
+                <!-- Postmark -->
+                <circle cx="104" cy="46" r="14" stroke="var(--ink-faint)" stroke-width="1" />
+                <text x="104" y="45" text-anchor="middle" fill="var(--ink-faint)" stroke="none" style="font-family:monospace;font-size:6px;letter-spacing:0.08em;">HYD</text>
+                <text x="104" y="52" text-anchor="middle" fill="var(--ink-faint)" stroke="none" style="font-family:monospace;font-size:5.5px;">2026</text>
+                <!-- Fountain Pen Nib leaning subtly -->
+                <g transform="translate(152 14) rotate(22)">
+                  <path d="M0 0 L8 22 L4 34 L-4 34 L-8 22 Z" fill="var(--cover-tint)" />
+                  <line x1="0" y1="0" x2="0" y2="17" />
+                  <circle cx="0" cy="19" r="1.6" fill="currentColor" stroke="none" />
+                </g>
+              </svg>
+              <div class="postcard-caption">Postscript · Direct Desk</div>
+            </div>
+
+            <div class="direct-list">
+              <div class="direct-item">
+                <span class="c-label">Email</span>
+                <button class="c-action" data-copy="chandranihal99@gmail.com" type="button">chandranihal99@gmail.com</button>
+              </div>
+              <div class="direct-item">
+                <span class="c-label">Phone</span>
+                <button class="c-action" data-copy="+91 8688955213" type="button">+91 8688955213</button>
+              </div>
+              <div class="direct-item">
+                <span class="c-label">Profiles</span>
+                <span class="direct-links">
+                  <a class="c-action" href="https://github.com/NIHAL0718" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  <span style="color:var(--ink-faint);">·</span>
+                  <a class="c-action" href="https://linkedin.com/in/nihalchandra0718" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="colophon">
+          <span>Fin · First Edition 2026</span>
+          <span>Saraf Nihal Chandra · Hyderabad</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status">Copied</div>
+  <script src="reader.js"></script>
+</body>
+</html>
