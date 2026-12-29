@@ -1219,8 +1219,14 @@ p.prose.lead {
 
 @media (max-width: 640px) {
   .book-shell {
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 22px 16px 52px;
+  }
+
+  .spine,
+  .book-page {
+    min-width: 0;
   }
 
   .masthead-inner {
@@ -1235,41 +1241,51 @@ p.prose.lead {
   }
 
   .masthead-controls {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
+    display: flex;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .masthead-controls .control-group:first-child {
-    grid-column: 1 / -1;
-    justify-self: center;
+  .masthead-controls::-webkit-scrollbar,
+  .chapter-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .ctrl-btn,
   .pdf-btn {
     min-height: 32px;
+    font-size: 10px;
+    white-space: nowrap;
   }
 
   .ctrl-btn {
-    padding: 6px 9px;
+    padding: 5px;
   }
 
-  .masthead-controls .control-group:nth-child(2) {
-    grid-column: 1;
+  .control-group {
+    flex: 0 0 auto;
   }
 
-  .masthead-controls .control-group:nth-child(3) {
-    grid-column: 2;
+  .pdf-btn {
+    padding: 5px 7px;
   }
 
-  .masthead-controls .pdf-btn {
-    grid-column: 3;
-    justify-content: center;
+  .spine-label {
+    display: none;
   }
 
   .chapter-nav {
+    flex-wrap: wrap;
     gap: 7px;
+    overflow: visible;
+    margin: 0 0 8px;
+    padding: 0;
   }
 
   .chapter-link {
@@ -1279,38 +1295,44 @@ p.prose.lead {
 
   .spine-footer {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 12px;
-    padding-top: 10px;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    border-top: none;
+    padding-top: 0;
   }
 
   .spine-progress-row,
   .spine-bar {
-    grid-column: 1 / -1;
+    grid-column: 1;
   }
 
   .spine-note {
-    flex-wrap: wrap;
-    gap: 2px 6px;
-    font-size: 10.5px;
-  }
-
-  .spine-note span:last-child {
-    text-align: right;
+    display: none;
   }
 
   .title-page {
     padding-bottom: 28px;
     margin-bottom: 30px;
+    text-align: center;
   }
 
   .title-page h1 {
-    font-size: clamp(1.9rem, 8vw, 2.4rem);
+    font-size: clamp(1.85rem, 8vw, 2.3rem);
   }
 
   .positioning {
     font-size: 1.05em;
     margin-bottom: 18px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 34ch;
+  }
+
+  .drop-cap::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
   }
 
   .jacket-strip,
@@ -1321,7 +1343,39 @@ p.prose.lead {
   }
 
   .jacket-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     padding: 12px 0;
+    text-align: left;
+  }
+
+  .jacket-strip > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .jacket-label {
+    font-size: 9px;
+  }
+
+  .jacket-val {
+    font-size: 12px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .hero-actions > .btn-primary {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .hero-actions > .btn-secondary,
+  .hero-actions > .text-link {
+    justify-content: center;
+    text-align: center;
   }
 
   .hero-actions .btn,
@@ -1344,7 +1398,7 @@ p.prose.lead {
   }
 
   .project-card {
-    padding: 14px;
+    padding: 14px 12px;
   }
 
   .note-form {
@@ -1369,6 +1423,12 @@ p.prose.lead {
     gap: 14px;
   }
 
+  .project-card {
+    grid-template-columns: 74px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
   .project-cover {
     width: 100%;
     height: 88px;
@@ -1378,8 +1438,33 @@ p.prose.lead {
     padding: 10px 14px;
   }
 
+  .project-card .project-cover {
+    width: 74px;
+    height: 106px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 4px;
+  }
+
   .cover-vol { margin-bottom: 0; }
   .project-cover svg { width: 34px; height: 34px; margin-bottom: 0; }
+
+  .project-card .cover-vol {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
+  .project-card .project-cover svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .project-card .cover-caption {
+    font-size: 7px;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
 
   .project-meta {
     flex-direction: column;
@@ -1431,6 +1516,32 @@ p.prose.lead {
   .toast.toast-popup {
     padding: 12px 16px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .masthead-controls {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+  }
+
+  .masthead-controls .control-group:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .masthead-controls .control-group:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .masthead-controls .control-group:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .masthead-controls .pdf-btn {
+    grid-column: 3;
+    justify-content: center;
   }
 }
 
