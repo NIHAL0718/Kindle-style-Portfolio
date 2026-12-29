@@ -1218,6 +1218,101 @@ p.prose.lead {
 }
 
 @media (max-width: 640px) {
+  .book-shell {
+    gap: 20px;
+    padding: 22px 16px 52px;
+  }
+
+  .masthead-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+  }
+
+  .masthead-brand {
+    font-size: 13px;
+  }
+
+  .masthead-controls {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .masthead-controls .control-group:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .ctrl-btn,
+  .pdf-btn {
+    min-height: 32px;
+  }
+
+  .ctrl-btn {
+    padding: 6px 9px;
+  }
+
+  .masthead-controls .control-group:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .masthead-controls .control-group:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .masthead-controls .pdf-btn {
+    grid-column: 3;
+    justify-content: center;
+  }
+
+  .chapter-nav {
+    gap: 7px;
+  }
+
+  .chapter-link {
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+
+  .spine-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    padding-top: 10px;
+  }
+
+  .spine-progress-row,
+  .spine-bar {
+    grid-column: 1 / -1;
+  }
+
+  .spine-note {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    font-size: 10.5px;
+  }
+
+  .spine-note span:last-child {
+    text-align: right;
+  }
+
+  .title-page {
+    padding-bottom: 28px;
+    margin-bottom: 30px;
+  }
+
+  .title-page h1 {
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  }
+
+  .positioning {
+    font-size: 1.05em;
+    margin-bottom: 18px;
+  }
+
   .jacket-strip,
   .detail-facts,
   .correspondence {
@@ -1225,29 +1320,76 @@ p.prose.lead {
     gap: 10px;
   }
 
+  .jacket-strip {
+    padding: 12px 0;
+  }
+
+  .hero-actions .btn,
+  .project-actions .btn {
+    min-height: 40px;
+  }
+
+  .chapter-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .chapter-aside {
+    white-space: normal;
+  }
+
+  .chapter-title {
+    font-size: 1.45rem;
+  }
+
+  .project-card {
+    padding: 14px;
+  }
+
   .note-form {
     border-right: none;
     border-bottom: 1px solid var(--rule);
-    padding: 20px;
+    padding: 18px 16px;
+  }
+
+  .postcard-side {
+    padding: 18px 16px;
+  }
+
+  .field input,
+  .field textarea {
+    font-size: 16px;
+    padding: 10px 12px;
   }
 
   .project-card,
   .detail-hero {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .project-cover {
     width: 100%;
-    height: 112px;
+    height: 88px;
     flex-direction: row;
-    gap: 14px;
+    gap: 10px;
     justify-content: flex-start;
-    padding-left: 18px;
+    padding: 10px 14px;
   }
 
   .cover-vol { margin-bottom: 0; }
-  .project-cover svg { width: 38px; height: 38px; margin-bottom: 0; }
+  .project-cover svg { width: 34px; height: 34px; margin-bottom: 0; }
+
+  .project-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .project-title {
+    font-size: 1.22rem;
+  }
 
   .index-row,
   .simple-row {
@@ -1255,9 +1397,40 @@ p.prose.lead {
     gap: 3px;
   }
 
+  .index-row {
+    padding: 11px 0;
+  }
+
+  .index-refs {
+    padding-top: 2px;
+  }
+
+  .simple-row {
+    padding: 12px 0;
+  }
+
   .simple-badge {
     justify-self: start;
     margin-top: 4px;
+  }
+
+  .detail-facts > div {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  .detail-facts > div:last-child {
+    border-bottom: none;
+  }
+
+  .colophon {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toast.toast-popup {
+    padding: 12px 16px;
+    font-size: 13px;
   }
 }
 
