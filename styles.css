@@ -1218,10 +1218,16 @@ p.prose.lead {
 }
 
 @media (max-width: 640px) {
+  .masthead {
+    position: static;
+    top: auto;
+    backdrop-filter: none;
+  }
+
   .book-shell {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 22px 16px 52px;
+    gap: 18px;
+    padding: 16px 16px 44px;
   }
 
   .spine,
@@ -1230,10 +1236,10 @@ p.prose.lead {
   }
 
   .masthead-inner {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 9px;
-    padding: 10px 14px;
+    gap: 12px;
+    padding: 11px 16px;
   }
 
   .masthead-brand {
@@ -1241,73 +1247,68 @@ p.prose.lead {
   }
 
   .masthead-controls {
-    display: flex;
+    width: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .masthead-controls .control-group {
+    display: none;
+  }
+
+  .pdf-btn {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .spine {
+    padding-bottom: 8px;
+  }
+
+  .chapter-nav {
     flex-wrap: nowrap;
-    justify-content: center;
-    gap: 4px;
-    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
     overflow-x: auto;
-    padding-bottom: 2px;
+    margin: 0;
+    padding: 0;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
 
-  .masthead-controls::-webkit-scrollbar,
-  .chapter-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ctrl-btn,
-  .pdf-btn {
-    min-height: 32px;
+  .chapter-link {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 4px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
     font-size: 10px;
     white-space: nowrap;
   }
 
-  .ctrl-btn {
-    padding: 5px;
+  .chapter-link.active {
+    background: transparent;
+    border-color: var(--ink);
   }
 
-  .control-group {
-    flex: 0 0 auto;
-  }
-
-  .pdf-btn {
-    padding: 5px 7px;
-  }
-
-  .spine-label {
+  .chapter-num {
     display: none;
-  }
-
-  .chapter-nav {
-    flex-wrap: wrap;
-    gap: 7px;
-    overflow: visible;
-    margin: 0 0 8px;
-    padding: 0;
-  }
-
-  .chapter-link {
-    min-height: 36px;
-    padding: 7px 10px;
   }
 
   .spine-footer {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 5px;
-    border-top: none;
-    padding-top: 0;
-  }
-
-  .spine-progress-row,
-  .spine-bar {
-    grid-column: 1;
-  }
-
-  .spine-note {
     display: none;
+  }
+
+  section.chapter {
+    padding-bottom: 30px;
+    margin-bottom: 28px;
+    scroll-margin-top: 16px;
+  }
+
+  section.chapter:last-of-type {
+    margin-bottom: 4px;
   }
 
   .title-page {
@@ -1516,32 +1517,6 @@ p.prose.lead {
   .toast.toast-popup {
     padding: 12px 16px;
     font-size: 13px;
-  }
-}
-
-@media (max-width: 360px) {
-  .masthead-controls {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: center;
-  }
-
-  .masthead-controls .control-group:first-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-
-  .masthead-controls .control-group:nth-child(2) {
-    grid-column: 1;
-  }
-
-  .masthead-controls .control-group:nth-child(3) {
-    grid-column: 2;
-  }
-
-  .masthead-controls .pdf-btn {
-    grid-column: 3;
-    justify-content: center;
   }
 }
 
