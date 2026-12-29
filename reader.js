@@ -60,8 +60,10 @@
   if (contactForm) {
     const statusBox = document.getElementById("form-status");
     const sendBtn = document.getElementById("send-note-btn");
+    let statusTimer;
 
-    const showStatus = (message, copyText) => {
+    const showStatus = (message, copyText, duration) => {
+      clearTimeout(statusTimer);
       statusBox.replaceChildren();
       statusBox.textContent = message;
       if (copyText) {
@@ -79,6 +81,9 @@
         statusBox.appendChild(copyBtn);
       }
       statusBox.classList.add("show");
+      if (duration) {
+        statusTimer = setTimeout(() => statusBox.classList.remove("show"), duration);
+      }
     };
 
     contactForm.addEventListener("submit", async (e) => {
@@ -113,7 +118,7 @@
         }
 
         contactForm.reset();
-        showStatus("Note sent. Thanks for reaching out.");
+        showStatus("Your note has found its place between the pages. Thanks for writing!", null, 8000);
       } catch (err) {
         const fallbackNote = `From: ${name} (${email})\n\n${message}`;
         showStatus(
