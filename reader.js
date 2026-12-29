@@ -114,7 +114,7 @@
 
         contactForm.reset();
         statusBox.classList.remove("show");
-        showToast("Your note is on my reading list. Thanks for writing!", 5000, true);
+        showToast("Your note is on my reading list. Thanks for writing!", 3000, true);
       } catch (err) {
         const fallbackNote = `From: ${name} (${email})\n\n${message}`;
         showStatus(
