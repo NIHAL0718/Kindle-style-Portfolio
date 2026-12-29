@@ -100,10 +100,10 @@
       sendBtn.textContent = "Sending…";
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/chandranihal99@gmail.com", {
+        const res = await fetch("/", {
           method: "POST",
-          headers: { "Accept": "application/json" },
-          body: new FormData(contactForm)
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(contactForm)).toString()
         });
 
         const data = await res.json().catch(() => ({}));
