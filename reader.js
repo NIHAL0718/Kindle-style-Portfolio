@@ -80,24 +80,59 @@
       statusBox.classList.add("show");
     };
 
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
       const name = contactForm.elements.name.value.trim();
       const email = contactForm.elements.email.value.trim();
       const message = contactForm.elements.message.value.trim();
 
       if (!name || !email || !message) {
-        e.preventDefault();
         showStatus("Please fill in your name, return email, and message before sending.");
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        e.preventDefault();
         showStatus("Please enter a valid return email address.");
         return;
       }
 
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending…";
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: contactForm.elements._subject?.value || "New Portfolio Message",
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Could not send note.");
+        }
+
+        contactForm.reset();
+        showStatus("Note sent. Thanks for reaching out.");
+      } catch (err) {
+        const fallbackNote = `From: ${name} (${email})\n\n${message}`;
+        showStatus(
+          `Could not send automatically (${err.message}). You can copy your note below.`,
+          fallbackNote
+        );
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send Note →";
+      }
     });
   }
 
