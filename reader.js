@@ -100,25 +100,15 @@
       sendBtn.textContent = "Sending…";
 
       try {
-        const res = await fetch(contactForm.action, {
+        const res = await fetch("https://formsubmit.co/ajax/chandranihal99@gmail.com", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            message,
-            _subject: contactForm.elements._subject?.value || "New Portfolio Message",
-            _template: "table",
-            _captcha: "false"
-          })
+          headers: { "Accept": "application/json" },
+          body: new FormData(contactForm)
         });
 
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === "false" || data.success === false) {
-          throw new Error(data.message || "Could not send note.");
+          throw new Error(data.message || `HTTP ${res.status}`);
         }
 
         contactForm.reset();
