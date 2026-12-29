@@ -55,9 +55,7 @@
   });
 
   // Direct Correspondence Form ("Leave a Note")
-  // Uses Netlify Forms when deployed on Netlify. The messages appear in
-  // Site configuration -> Forms -> portfolio-contact.
-  const RECIPIENT_EMAIL = "chandranihal99@gmail.com";
+  // The form submits through FormSubmit and forwards messages to email.
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
     const statusBox = document.getElementById("form-status");
@@ -82,62 +80,24 @@
       statusBox.classList.add("show");
     };
 
-    contactForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    contactForm.addEventListener("submit", (e) => {
       const name = contactForm.elements.name.value.trim();
       const email = contactForm.elements.email.value.trim();
       const message = contactForm.elements.message.value.trim();
 
       if (!name || !email || !message) {
+        e.preventDefault();
         showStatus("Please fill in your name, return email, and message before sending.");
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        e.preventDefault();
         showStatus("Please enter a valid return email address.");
-        return;
-      }
-
-      const formattedBody = `${message}\n\n— ${name}\nReply to: ${email}`;
-
-      if (location.protocol === "file:") {
-        showStatus(
-          "Direct sending requires hosting the site on http/https (like GitHub Pages, Netlify, or Vercel). For local testing, you can copy your note here.",
-          formattedBody
-        );
         return;
       }
 
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending…";
-      try {
-        const formData = new URLSearchParams({
-          "form-name": "portfolio-contact",
-          name,
-          email,
-          message
-        });
-
-        const res = await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: formData.toString()
-        });
-        if (!res.ok) throw new Error("Delivery failed");
-
-        contactForm.reset();
-        showStatus(
-          "Note sent — thank you for writing. I'll reply soon."
-        );
-        showToast("Note sent");
-      } catch (err) {
-        showStatus(
-          `Could not send automatically right now (${err.message || "network error"}). Copy your note or email ${RECIPIENT_EMAIL} directly.`,
-          formattedBody
-        );
-      } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = "Send Note →";
-      }
     });
   }
 

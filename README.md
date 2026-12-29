@@ -14,7 +14,7 @@ A multi-page, Kindle-inspired portfolio website for **Saraf Nihal Chandra**, sty
 - Copy-to-clipboard email and repository links
 - Downloadable resume from the reader
 - Print/PDF-friendly styling
-- Direct correspondence form using Netlify Forms
+- Direct correspondence form using FormSubmit
 
 ## Portfolio Sections
 
@@ -92,14 +92,14 @@ Then visit `http://localhost:8000`. A local server is recommended for testing th
 
 ## Contact Form Setup
 
-The portfolio uses Netlify Forms for message delivery.
+The portfolio uses FormSubmit for direct email delivery.
 
 1. Deploy the website on Netlify.
-2. Open **Forms → portfolio-contact**.
-3. Submit the website form once to register it.
-4. Under **Forms → Form notifications**, add an email notification for `chandranihal99@gmail.com`.
+2. Submit the form once from the live website.
+3. Open the activation email sent to `chandranihal99@gmail.com`.
+4. Confirm the FormSubmit activation link.
 
-Messages also remain available in the Netlify dashboard.
+Future submissions will be emailed directly without another activation step.
 
 ## Deployment
 
